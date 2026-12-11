@@ -1,0 +1,56 @@
+-- 
+-- Dumping data for table category
+--
+INSERT INTO category(idcategory, CAT_NAME) VALUES 
+  (1, 'COMEDY'),
+  (2, 'DRAMA'),
+  (3, 'SCIENCE  FICTION'),
+  (6, 'HOROR'),
+  (9, 'CARTOON'),
+  (10, 'ANIME');
+
+-- 
+-- Dumping data for table log_file
+--
+INSERT INTO log_file(id_log, log_desc, log_date) VALUES 
+  (1, '0', '2011-11-28 02:40:21'),
+  (2, '0', '2011-11-28 02:40:31'),
+  (3, 'New category ', '2011-11-28 02:41:42'),
+  (4, '0', '2011-11-28 02:42:11'),
+  (5, '0', '2011-11-28 02:42:32'),
+  (6, 'New category CARTOON', '2011-11-28 02:43:10'),
+  (7, 'New category ANIME', '2011-11-28 02:43:55'),
+  (9, 'new movie. ID = DRAMA name gladiator', '2011-11-28 03:04:55'),
+  (10, 'new movie. ID =  name gladiator', '2011-11-28 03:04:55'),
+  (11, 'the user Pero changed his password from pero into 34234', '2011-11-28 03:23:17'),
+  (12, 'the user Pero changed his password from 34234 into 3254543', '2011-11-28 03:23:20'),
+  (13, 'the user eva changed his password from bla into www', '2011-11-28 03:23:22'),
+  (14, 'the user eva changed his password from www into 20111128120105', '2011-11-28 12:01:05'),
+  (15, 'the user Pero changed his password from 3254543 into 20111128120105', '2011-11-28 12:01:05'),
+  (16, 'the user eva changed his password from 20111128120105 into eva2011-11-28 12:01:30', '2011-11-28 12:01:30'),
+  (17, 'the user Pero changed his password from 20111128120105 into Pero2011-11-28 12:01:30', '2011-11-28 12:01:30'),
+  (18, 'the user eva changed his password from eva2011-11-28 12:01:30 into eva12:01:46', '2011-11-28 12:01:46'),
+  (19, 'the user Pero changed his password from Pero2011-11-28 12:01:30 into Pero12:01:46', '2011-11-28 12:01:46'),
+  (20, 'new movie with id =2, category = COMEDY name itanic', '2011-11-28 12:12:24');
+
+-- 
+-- Dumping data for table register
+--
+INSERT INTO register(idREgisteer, user_name, pass_word, reg_name) VALUES 
+  (1, 'Zoran', 'zoran12:01:46', 'Zoran Gichevski'),
+  (2, 'Name', 'Name123:01:46', 'Name Surname');
+
+-- 
+-- Dumping data for table movie
+--
+INSERT INTO movie(idMOVIE, MOVIE_TITLE, MOVIE_YEAR, C_ID_CAT) VALUES 
+  (1, 'gladiator', 2000, 2),
+  (2, 'itanic', 1995, 1);
+
+-- 
+-- Dumping data for table `comment`
+--
+INSERT INTO `comment`(idcomment, date_comment, r_id_register, `comment`, m_id_movie) VALUES 
+  (1, '2011-11-14 12:13:11', 1, 'hohoh', 1),
+  (2, '2011-11-03 12:13:24', 2, 'hahah', 1),
+  (3, '2011-11-01 12:13:35', 1, 'lalal', 2);

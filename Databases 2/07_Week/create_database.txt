@@ -1,0 +1,108 @@
+-- 
+-- Set character set the client will use to send SQL statements to the server
+--
+SET NAMES 'utf8';
+
+DROP DATABASE IF EXISTS imdb;
+CREATE DATABASE imdb
+	CHARACTER SET utf8
+	COLLATE utf8_general_ci;
+
+-- 
+-- Set default database
+--
+USE imdb;
+
+--
+-- Definition for table category
+--
+DROP TABLE IF EXISTS category;
+CREATE TABLE category (
+  idcategory INT(11) NOT NULL AUTO_INCREMENT,
+  CAT_NAME VARCHAR(45) DEFAULT NULL,
+  PRIMARY KEY (idcategory)
+)
+ENGINE = INNODB
+AUTO_INCREMENT = 11
+AVG_ROW_LENGTH = 2730
+CHARACTER SET latin1
+COLLATE latin1_swedish_ci;
+
+--
+-- Definition for table log_file
+--
+DROP TABLE IF EXISTS log_file;
+CREATE TABLE log_file (
+  id_log INT(11) NOT NULL AUTO_INCREMENT,
+  log_desc VARCHAR(500) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL,
+  log_date DATETIME DEFAULT NULL,
+  PRIMARY KEY (id_log)
+)
+ENGINE = INNODB
+AUTO_INCREMENT = 21
+AVG_ROW_LENGTH = 862
+CHARACTER SET latin1
+COLLATE latin1_swedish_ci;
+
+--
+-- Definition for table register
+--
+DROP TABLE IF EXISTS register;
+CREATE TABLE register (
+  idREgisteer INT(11) NOT NULL AUTO_INCREMENT,
+  user_name VARCHAR(255) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL,
+  pass_word VARCHAR(255) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL,
+  reg_name VARCHAR(255) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL,
+  PRIMARY KEY (idREgisteer)
+)
+ENGINE = INNODB
+AUTO_INCREMENT = 3
+AVG_ROW_LENGTH = 8192
+CHARACTER SET latin1
+COLLATE latin1_swedish_ci;
+
+--
+-- Definition for table movie
+--
+DROP TABLE IF EXISTS movie;
+CREATE TABLE movie (
+  idMOVIE INT(11) NOT NULL AUTO_INCREMENT,
+  MOVIE_TITLE VARCHAR(45) DEFAULT NULL,
+  MOVIE_YEAR INT(11) DEFAULT NULL,
+  C_ID_CAT INT(11) NOT NULL,
+  PRIMARY KEY (idMOVIE, C_ID_CAT),
+  INDEX fk_MOVIE_category (C_ID_CAT),
+  UNIQUE INDEX idMOVIE (idMOVIE),
+  CONSTRAINT fk_MOVIE_category FOREIGN KEY (C_ID_CAT)
+    REFERENCES category(idcategory) ON DELETE NO ACTION ON UPDATE NO ACTION
+)
+ENGINE = INNODB
+AUTO_INCREMENT = 3
+AVG_ROW_LENGTH = 8192
+CHARACTER SET latin1
+COLLATE latin1_swedish_ci;
+
+--
+-- Definition for table `comment`
+--
+DROP TABLE IF EXISTS `comment`;
+CREATE TABLE `comment` (
+  idcomment INT(11) NOT NULL AUTO_INCREMENT,
+  date_comment DATETIME DEFAULT NULL,
+  r_id_register INT(11) DEFAULT NULL,
+  `comment` VARCHAR(255) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL,
+  m_id_movie INT(11) DEFAULT NULL,
+  PRIMARY KEY (idcomment),
+  INDEX FK_comment (m_id_movie),
+  INDEX FK_comment_register_idREgisteer (r_id_register),
+  CONSTRAINT FK_comment FOREIGN KEY (m_id_movie)
+    REFERENCES movie(idMOVIE) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT FK_comment_register_idREgisteer FOREIGN KEY (r_id_register)
+    REFERENCES register(idREgisteer) ON DELETE RESTRICT ON UPDATE RESTRICT
+)
+ENGINE = INNODB
+AUTO_INCREMENT = 4
+AVG_ROW_LENGTH = 5461
+CHARACTER SET latin1
+COLLATE latin1_swedish_ci;
+----------------------------------------
