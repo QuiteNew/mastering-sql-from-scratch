@@ -5,7 +5,7 @@
 *.sqlite3
 *.mdf
 *.ldf
-*.bak
+# *.bak
 *.sql.gz
 *.dump
 *.bin
